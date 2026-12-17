@@ -392,3 +392,9 @@ the shield (#26). Still true: nobody has seen the shield screen render.
 | 297 | 28 Sep | ACTION | Claude | Build 25 archived, `VERIFY SUCCEEDED`, `UPLOAD SUCCEEDED` (`874cd6e8-…`), waited for VALID, attached, **submitted**. Version 1.1 `WAITING_FOR_REVIEW`, submission `c11b9eb3-8777-4141-86c7-4f6364540308` | altool + ASC |
 | 298 | 28 Sep | ACTION | Claude | **Left alone deliberately: the four products are still on sale in App Store Connect.** There is no purchase UI in the binary any more, so nothing can be bought by accident, but removing a live subscription from sale stops new signups without cancelling existing ones — anyone already subscribed would keep being billed for a free app. Hers to decide; also worth confirming the subscriber count is genuinely zero first | reasoning recorded |
 | 299 | 28 Sep | ACTION | Claude | Could not verify the subscriber count from here: `/v1/salesReports` returns 406 because `asc.py` always sends `Accept: application/json` and that endpoint serves gzip. Not fixed | 406 reproduced three times |
+
+## 12 October 2026 — free version confirmed live
+
+| # | Date | Type | Actor | What | Evidence |
+|---|---|---|---|---|---|
+| 300 | 12 Oct | ACTION | Claude | Version **1.1 (free) is `READY_FOR_SALE`**. Weekly, Monthly, Annual and Lifetime are all still `APPROVED` (on sale); #298 remains open | `asc.py` GET appStoreVersions, subscriptions, inAppPurchases |
